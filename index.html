@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bldg 19 · Apt 56 · Floor 12 — 3D Walkthrough</title>
+    <link rel="stylesheet" href="./src/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="loading">
+      <div class="spinner"></div>
+      <div id="loadingText">Loading…</div>
+    </div>
+    <div id="ui">
+      <div class="panel top-left" id="panel">
+        <button id="collapse" class="collapse" title="Collapse / expand">
+          –
+        </button>
+        <div class="title">Nof Yam · Bldg 19 · Apt 56</div>
+        <div class="sub">
+          Floor 12 · Type A_Ir · 3 rooms · 81.8 m² + 10.8 m² balcony · parking
+          36+37 (−3)
+        </div>
+        <div class="body">
+          <div class="row">
+            <button data-mode="walk" class="seg active">Walk</button>
+            <button data-mode="dollhouse" class="seg">Dollhouse</button>
+          </div>
+          <div class="row">
+            <select id="furnish" title="Furnishing">
+              <option value="all">Furnished (Selected + AI)</option>
+              <option value="selected">Selected items only</option>
+              <option value="empty">Empty shell</option>
+            </select>
+          </div>
+          <div class="row toggles">
+            <button id="tTags" class="tog">Tags: on</button>
+            <button id="tDims" class="tog">Dimensions: off</button>
+          </div>
+          <div class="section">Sun · Neot Peres, Haifa</div>
+          <div class="row">
+            <select id="season">
+              <option value="2026-12-21">Winter solstice</option>
+              <option value="2026-03-20">Spring equinox</option>
+              <option value="2026-06-21">Summer solstice</option>
+              <option value="2026-09-22">Autumn equinox</option>
+              <option value="custom">Custom date…</option>
+            </select>
+            <input id="date" type="date" value="2026-12-29" />
+          </div>
+          <div class="row">
+            <input
+              id="hour"
+              type="range"
+              min="6"
+              max="21"
+              step="0.25"
+              value="13"
+            />
+          </div>
+          <div class="sunread" id="sunread"></div>
+          <div class="section">Lighting · Render</div>
+          <div class="row">
+            <button data-preset="day" class="seg">Daylight</button>
+            <button data-preset="golden" class="seg">Golden Hour</button>
+            <button data-preset="evening" class="seg">Evening</button>
+          </div>
+          <div class="row">
+            <label class="lbl" for="quality">Visual Quality</label>
+            <select id="quality" title="Visual quality">
+              <option value="draft">Draft</option>
+              <option value="high" selected>High</option>
+              <option value="ultra">Ultra</option>
+            </select>
+          </div>
+          <div class="row toggles">
+            <button id="tFade" class="tog on">Auto-fade Doors: On</button>
+            <span class="fps" id="fps"></span>
+          </div>
+          <div class="legend">
+            <span class="chip sel">Selected Spec</span
+            ><span class="chip ai">AI Proposal</span
+            ><span class="chip std">Developer standard</span
+            ><span class="chip ph">Conceptual placeholder</span>
+          </div>
+          <div class="help" id="help"></div>
+        </div>
+      </div>
+      <div class="panel hotspots" id="hotspots"></div>
+      <div class="badge" id="badge"></div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

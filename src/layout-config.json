@@ -1,0 +1,1297 @@
+{
+  "meta": {
+    "project": "Nof Yam (Shatit) - Neot Peres, Haifa",
+    "block": 11359,
+    "parcel": 81,
+    "plot": 224,
+    "building": 19,
+    "buildingType": "A' (tower)",
+    "apartment": 56,
+    "floor": 12,
+    "apartmentType": "A_Ir",
+    "typeNote": "Request referred to 'A_Lr'. The apartment sheet (rev.4, 08.12.2025, 1:50) and price list label apt 56 as 'A_Ir' / 'Ir_A'. Geometry follows the A_Ir sheet.",
+    "rooms": 3,
+    "areaM2": 81.8,
+    "sunBalconyM2": 10.8,
+    "parking": "2 tandem spaces #36/#37, level -3 (price list 15.12)",
+    "storage": "none listed",
+    "floorElevationM": {
+      "value": 37.8,
+      "conceptual_placeholder": true,
+      "note": "12 x 3.15 m assumed storey height; not given in sources"
+    },
+    "units": "meters; 1 Three.js unit = 1 m in every scene (plan dimensions in cm on sheet)",
+    "coordinateSystem": "x = sheet left->right, z = sheet top->bottom, y = up. Origin = outer faces of the bedroom's west and north walls (start of the 1088 / 1029 dimension lines). Sun balcony extends to negative z.",
+    "geometryMethod": "Walls and openings vector-extracted from the A_Ir sheet (bldg19-apartment-plans.pdf p.15, 1:50, 56.57 pt/m; 1088 and 1029 lines match to 1 cm). Drawn lines are rough (structural) faces; labelled room dims are net. Each room's net rectangle is centred in its drawn rectangle, so the labelled net dims are exact and wall boxes include the finish layers.",
+    "orientation": {
+      "planUpBearingDeg": 90,
+      "source": "Floor schematic north arrow on bldg19-floor-plans.pdf p.5 points to sheet-left, so sheet-up = East, sheet-right = South, sheet-left = North. Cross-checked: plot schematic and site-building-types-schema.pdf (N up; plot 224 = SW plot, Bldg 19 at its SW corner, unit A on the tower's east side) and the site render site-map-3530_001.pdf.",
+      "facing": {
+        "sunBalcony": "East",
+        "livingSlider": "East",
+        "primaryBedroomWindow": "East",
+        "ensuiteWindow": "East",
+        "kitchenWindow": "East",
+        "mamadWindow": "North",
+        "serviceBalconyAndDryingYard": "North"
+      },
+      "views": "Sammy Ofer Stadium (W-WSW) and the sea (W) are behind the unit; no window of apt 56 faces west."
+    },
+    "location": {
+      "lat": 32.7838,
+      "lon": 34.9674,
+      "note": "Bldg 19 placed ~217 m E / 79 m N of the OSM Sammy Ofer Stadium centroid (way 1162457988: 32.78309N 34.96508E) so that the stadium roof edge is ~100 m W of the tower, as in the site render; inside the OSM Neot Peres boundary.",
+      "conceptual_placeholder": true
+    },
+    "sources": [
+      "refs/apt56-A_Ir-floorplan-sheet.jpg (unit plan, Bldg 19, apts 6/16/36/56/66/86/96)",
+      "refs/bldg19-apartment-plans.pdf p.15 (A_Ir, vector-extracted)",
+      "refs/bldg19-floor-plans.pdf p.5 (typical EVEN floor 2-20 incl. floor 12, vector-extracted)",
+      "refs/site-building-types-schema.pdf (compass N/S/E/W, plots 224-227)",
+      "refs/site-map-3530_001.pdf (site render)",
+      "refs/spec-plot224-sale-specification.pdf (sections 2.9-2.10, 3.1-3.7; table 3 p.23 for types Ir/Iwr)",
+      "refs/price-list-15.12.pdf"
+    ]
+  },
+  "defaults": {
+    "wallHeight": 2.85,
+    "wallHeightNote": "structural height to the slab underside = storey 3.15 (placeholder) - 0.30 slab; room ceilings below are separate placeholders",
+    "minCeilingLiving": 2.5,
+    "minCeilingServiceCorridor": 2.05,
+    "eyeHeight": 1.6
+  },
+  "rooms": [
+    {
+      "id": "sunBalcony",
+      "name": "Sun Balcony",
+      "rects": [[5.66, 9.37, -0.97, 1.56]],
+      "floor": "selBalcony",
+      "ceiling": 2.85,
+      "dims": "411 x 272 to outer faces (railing band, side wall, facade); walkable 371 x 253",
+      "ceilingConceptual": true
+    },
+    {
+      "id": "primaryBedroom",
+      "name": "Primary Bedroom",
+      "rects": [
+        [0.3, 3.63, 0.3, 3.29],
+        [3.63, 3.745, 2.52, 3.29]
+      ],
+      "floor": "porcelain60",
+      "ceiling": 2.6,
+      "dims": "333 x 299"
+    },
+    {
+      "id": "ensuite",
+      "name": "Parents' Shower Room",
+      "rects": [
+        [3.77, 5.19, 0.3, 2.37],
+        [3.63, 3.77, 0.77, 1.52]
+      ],
+      "floor": "selBath",
+      "ceiling": 2.4,
+      "dims": "142 x 207"
+    },
+    {
+      "id": "corridor",
+      "name": "Bedroom Hallway",
+      "rects": [[3.745, 5.205, 2.52, 5.25]],
+      "floor": "porcelain60",
+      "ceiling": 2.4,
+      "dims": "146 x 273"
+    },
+    {
+      "id": "mamad",
+      "name": "Safe Room (Mamad) / Bedroom 1",
+      "rects": [[0.39, 3.44, 3.615, 6.505]],
+      "floor": "porcelain60",
+      "ceiling": 2.5,
+      "dims": "305 x 289"
+    },
+    {
+      "id": "hall",
+      "name": "Entry Hall",
+      "rects": [
+        [3.745, 5.46, 5.405, 6.455],
+        [3.79, 4.59, 5.25, 5.405],
+        [3.44, 3.745, 5.63, 6.34]
+      ],
+      "floor": "porcelain60",
+      "ceiling": 2.6
+    },
+    {
+      "id": "living",
+      "name": "Living Room",
+      "rects": [[5.46, 9.26, 1.875, 6.455]],
+      "floor": "porcelain60",
+      "ceiling": 2.6,
+      "dims": "380 x 620 (incl. dining)"
+    },
+    {
+      "id": "dining",
+      "name": "Dining / Entry",
+      "rects": [
+        [6.355, 8.08, 6.455, 8.075],
+        [8.08, 9.26, 6.455, 6.73],
+        [6.5, 7.46, 8.075, 8.36]
+      ],
+      "floor": "porcelain60",
+      "ceiling": 2.6
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "rects": [[8.08, 10.58, 6.73, 9.93]],
+      "floor": "porcelain60",
+      "ceiling": 2.6,
+      "dims": "250 x 320"
+    },
+    {
+      "id": "bathroom",
+      "name": "Bathroom",
+      "rects": [
+        [3.76, 6.14, 6.625, 8.295],
+        [4.62, 5.43, 6.455, 6.625],
+        [3.535, 3.76, 6.87, 7.68]
+      ],
+      "floor": "selBath",
+      "ceiling": 2.4,
+      "dims": "238 x 167"
+    },
+    {
+      "id": "serviceBalcony",
+      "name": "Service / Laundry Balcony",
+      "rects": [[1.915, 3.535, 6.865, 8.365]],
+      "floor": "wet30",
+      "ceiling": 2.4,
+      "dims": "162 x 150 (drawn 178 x 153; label used)"
+    },
+    {
+      "id": "laundryScreen",
+      "name": "Laundry Drying Yard",
+      "rects": [[0.09, 1.55, 6.865, 9.11]],
+      "floor": "concrete",
+      "ceiling": null,
+      "conceptual_placeholder": true
+    }
+  ],
+  "walls": [
+    {
+      "id": "ext-north",
+      "rect": [-0.01, 5.19, -0.01, 0.3],
+      "type": "exterior",
+      "openings": [
+        {
+          "kind": "window",
+          "along": [2.14, 3.14],
+          "sill": 0.9,
+          "head": 2.2,
+          "heightConceptual": true,
+          "note": "bedroom window 100 cm (plan)"
+        },
+        {
+          "kind": "window",
+          "along": [4.6, 5.0],
+          "sill": 1.5,
+          "head": 2.1,
+          "heightConceptual": true,
+          "note": "ensuite window 40 cm (plan)"
+        }
+      ]
+    },
+    {
+      "id": "ext-west-bedroom",
+      "rect": [-0.01, 0.3, 0.3, 3.29],
+      "type": "exterior"
+    },
+    {
+      "id": "bedroom-east",
+      "rect": [3.63, 3.77, 0.3, 2.52],
+      "type": "interior",
+      "note": "bedroom opens to the hallway without a door (z 2.52-3.29)",
+      "openings": [
+        {
+          "kind": "door",
+          "along": [0.77, 1.52],
+          "sill": 0,
+          "head": 2.05,
+          "leaf": "hpl",
+          "swing": { "hinge": "end", "side": 1 },
+          "note": "ensuite door: plan opening 75 cm (spec table 3 lists 80/205); hinge at the shower side, opens in"
+        }
+      ]
+    },
+    {
+      "id": "ensuite-south",
+      "rect": [3.77, 5.205, 2.37, 2.52],
+      "type": "interior"
+    },
+    {
+      "id": "shaft-ensuite",
+      "rect": [5.19, 5.65, -0.01, 1.56],
+      "type": "exterior",
+      "note": "riser wall (2 pipes); its east face is the balcony's north side"
+    },
+    {
+      "id": "ensuite-riser",
+      "rect": [5.03, 5.19, 0.3, 0.48],
+      "type": "interior"
+    },
+    {
+      "id": "shaft-living-a",
+      "rect": [5.19, 5.46, 1.56, 2.52],
+      "type": "interior"
+    },
+    {
+      "id": "shaft-living-b",
+      "rect": [5.205, 5.46, 2.52, 5.405],
+      "type": "interior"
+    },
+    {
+      "id": "bedroom-mamad",
+      "rect": [-0.01, 3.745, 3.29, 3.615],
+      "type": "mamad"
+    },
+    {
+      "id": "mamad-west",
+      "rect": [-0.01, 0.39, 3.615, 6.505],
+      "type": "mamad",
+      "openings": [
+        {
+          "kind": "window",
+          "along": [4.42, 5.42],
+          "sill": 1.0,
+          "head": 2.0,
+          "heightConceptual": true,
+          "note": "100/100 per spec table 3; steel blast shutter slides into the wall pocket"
+        }
+      ]
+    },
+    {
+      "id": "mamad-south",
+      "rect": [-0.01, 3.745, 6.505, 6.865],
+      "type": "mamad"
+    },
+    {
+      "id": "mamad-east",
+      "rect": [3.44, 3.745, 3.615, 6.505],
+      "type": "mamad",
+      "openings": [
+        {
+          "kind": "door",
+          "along": [5.63, 6.34],
+          "sill": 0,
+          "head": 2.0,
+          "leaf": "steel",
+          "swing": { "hinge": "end", "side": 1 },
+          "note": "steel HFC door 80/200 (spec); 71 cm clear opening on plan; opens outward into the hall"
+        }
+      ]
+    },
+    {
+      "id": "suite-door-wall",
+      "rect": [3.745, 5.205, 5.25, 5.405],
+      "type": "interior",
+      "openings": [
+        {
+          "kind": "door",
+          "along": [3.79, 4.59],
+          "sill": 0,
+          "head": 2.05,
+          "leaf": "hpl",
+          "swing": { "hinge": "start", "side": -1 },
+          "note": "primary-bedroom door 80/205 (spec) at the hallway entrance (plan); opens into the hallway"
+        }
+      ]
+    },
+    {
+      "id": "living-north-facade",
+      "rect": [5.46, 9.26, 1.56, 1.875],
+      "type": "exterior",
+      "openings": [
+        {
+          "kind": "slider",
+          "along": [5.88, 8.74],
+          "sill": 0,
+          "head": 2.35,
+          "heightConceptual": true,
+          "note": "alu sliding vitrine 286 cm (plan); height per architect"
+        }
+      ]
+    },
+    {
+      "id": "living-east",
+      "rect": [9.26, 9.57, 1.56, 6.73],
+      "type": "exterior"
+    },
+    {
+      "id": "balcony-wall-south",
+      "rect": [9.37, 9.57, -1.21, 1.56],
+      "type": "exterior",
+      "note": "solid 20 cm wall along the full balcony depth (hatched on plan p.5/p.6 and the unit sheet); full height"
+    },
+    {
+      "id": "balcony-rail-east",
+      "rect": [5.42, 9.37, -1.21, -0.97],
+      "type": "parapet",
+      "height": 1.05,
+      "heightConceptual": true,
+      "note": "24 cm railing band (plan)"
+    },
+    {
+      "id": "balcony-rail-north",
+      "rect": [5.42, 5.66, -0.97, -0.01],
+      "type": "parapet",
+      "height": 1.05,
+      "heightConceptual": true
+    },
+    {
+      "id": "kitchen-north",
+      "rect": [9.26, 10.89, 6.42, 6.73],
+      "type": "exterior",
+      "openings": [
+        {
+          "kind": "window",
+          "along": [9.64, 10.49],
+          "sill": 1.05,
+          "head": 2.2,
+          "heightConceptual": true,
+          "note": "85 cm (plan)"
+        }
+      ]
+    },
+    {
+      "id": "kitchen-east",
+      "rect": [10.58, 10.89, 6.73, 10.3],
+      "type": "exterior"
+    },
+    {
+      "id": "kitchen-south",
+      "rect": [7.81, 10.58, 9.93, 10.3],
+      "type": "exterior",
+      "note": "shared with the lift shafts' north wall"
+    },
+    {
+      "id": "kitchen-west",
+      "rect": [7.81, 8.08, 8.36, 9.93],
+      "type": "exterior"
+    },
+    {
+      "id": "fridge-niche-side",
+      "rect": [8.08, 8.81, 8.075, 8.21],
+      "type": "interior"
+    },
+    {
+      "id": "kitchen-riser",
+      "rect": [8.08, 8.39, 9.36, 9.93],
+      "type": "interior"
+    },
+    {
+      "id": "entrance-wall",
+      "rect": [6.355, 8.08, 8.075, 8.36],
+      "type": "exterior",
+      "openings": [
+        {
+          "kind": "door",
+          "along": [6.5, 7.46],
+          "sill": 0,
+          "head": 2.1,
+          "leaf": "security",
+          "swing": { "hinge": "start", "side": -1 },
+          "heightConceptual": true,
+          "note": "steel security door: 100 cm structural opening, 94 cm leaf (plan); opens in"
+        }
+      ]
+    },
+    {
+      "id": "bath-north",
+      "rect": [3.745, 6.355, 6.455, 6.625],
+      "type": "interior",
+      "openings": [
+        {
+          "kind": "door",
+          "along": [4.62, 5.43],
+          "sill": 0,
+          "head": 2.05,
+          "leaf": "hpl",
+          "swing": { "hinge": "end", "side": 1 },
+          "note": "80/205 with vision panel (spec); hinge at the bathtub side, opens in (plan)"
+        }
+      ]
+    },
+    {
+      "id": "bath-east",
+      "rect": [6.14, 6.355, 6.625, 8.36],
+      "type": "interior"
+    },
+    {
+      "id": "bath-south",
+      "rect": [3.535, 6.43, 8.295, 8.66],
+      "type": "exterior"
+    },
+    {
+      "id": "service-east",
+      "rect": [3.535, 3.76, 6.865, 8.295],
+      "type": "interior",
+      "openings": [
+        {
+          "kind": "door",
+          "along": [6.87, 7.68],
+          "sill": 0,
+          "head": 2.05,
+          "leaf": "hpl",
+          "swing": { "hinge": "start", "side": -1 },
+          "note": "service-balcony door 80/205 (spec), entered from the bathroom (plan)"
+        }
+      ]
+    },
+    {
+      "id": "service-south",
+      "rect": [1.55, 3.535, 8.365, 8.66],
+      "type": "exterior"
+    },
+    {
+      "id": "service-west",
+      "rect": [1.55, 1.915, 6.865, 8.365],
+      "type": "exterior",
+      "openings": [
+        {
+          "kind": "window",
+          "along": [6.91, 8.06],
+          "sill": 0.9,
+          "head": 2.1,
+          "heightConceptual": true,
+          "note": "115 cm casement window to the drying yard (plan)"
+        }
+      ]
+    },
+    {
+      "id": "yard-south",
+      "rect": [-0.28, 1.8, 9.11, 9.36],
+      "type": "exterior"
+    },
+    { "id": "yard-east", "rect": [1.55, 1.8, 8.66, 9.11], "type": "exterior" },
+    {
+      "id": "laundry-screen",
+      "rect": [-0.03, 0.09, 6.865, 9.11],
+      "type": "screen",
+      "conceptual_placeholder": true
+    }
+  ],
+  "dimensions": [
+    { "label": "411 outer", "from": [5.46, -0.45], "to": [9.56, -0.45] },
+    { "label": "272 outer", "from": [8.0, -1.21], "to": [8.0, 1.56] },
+    { "label": "333", "from": [0.3, 1.02], "to": [3.63, 1.02] },
+    { "label": "299", "from": [0.95, 0.3], "to": [0.95, 3.29] },
+    { "label": "142", "from": [3.77, 1.02], "to": [5.19, 1.02] },
+    { "label": "207", "from": [4.59, 0.3], "to": [4.59, 2.37] },
+    { "label": "305", "from": [0.39, 3.95], "to": [3.44, 3.95] },
+    { "label": "289", "from": [0.95, 3.615], "to": [0.95, 6.505] },
+    { "label": "146", "from": [3.745, 3.95], "to": [5.205, 3.95] },
+    { "label": "273", "from": [4.81, 2.52], "to": [4.81, 5.25] },
+    { "label": "380", "from": [5.46, 3.95], "to": [9.26, 3.95] },
+    { "label": "620", "from": [7.98, 1.875], "to": [7.98, 8.075] },
+    { "label": "250", "from": [8.08, 8.65], "to": [10.58, 8.65] },
+    { "label": "320", "from": [9.87, 6.73], "to": [9.87, 9.93] },
+    { "label": "238", "from": [3.76, 7.46], "to": [6.14, 7.46] },
+    { "label": "167", "from": [4.46, 6.625], "to": [4.46, 8.295] },
+    { "label": "162", "from": [1.915, 7.46], "to": [3.535, 7.46] },
+    { "label": "150", "from": [2.42, 6.865], "to": [2.42, 8.365] },
+    { "label": "1088", "from": [0.0, -1.61], "to": [10.88, -1.61] },
+    { "label": "1029", "from": [11.19, 0.0], "to": [11.19, 10.29] }
+  ],
+  "hotspots": [
+    {
+      "id": "entrance",
+      "name": "Entrance",
+      "pos": [6.98, 1.6, 7.75],
+      "look": [7.2, 1.4, 3.0]
+    },
+    {
+      "id": "living",
+      "name": "Living Room",
+      "pos": [8.2, 1.6, 4.9],
+      "look": [5.8, 1.1, 2.4]
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "pos": [8.7, 1.6, 7.25],
+      "look": [10.4, 0.9, 9.6]
+    },
+    {
+      "id": "dining",
+      "name": "Dining Area",
+      "pos": [7.6, 1.6, 7.5],
+      "look": [8.4, 1.0, 5.6]
+    },
+    {
+      "id": "primaryBedroom",
+      "name": "Primary Bedroom",
+      "pos": [3.1, 1.6, 2.95],
+      "look": [1.0, 1.0, 0.8]
+    },
+    {
+      "id": "mamad",
+      "name": "Safe Room (Mamad)",
+      "pos": [3.0, 1.6, 6.0],
+      "look": [0.6, 1.2, 4.2]
+    },
+    {
+      "id": "bathroom",
+      "name": "Bathroom",
+      "pos": [4.3, 1.6, 7.05],
+      "look": [5.8, 1.0, 7.9]
+    },
+    {
+      "id": "sunBalcony",
+      "name": "Sun Balcony",
+      "pos": [7.5, 1.6, 1.1],
+      "look": [7.5, 1.2, -4.0]
+    }
+  ],
+  "building": {
+    "residentialFloors": 22,
+    "storeyHeightM": { "value": 3.15, "conceptual_placeholder": true },
+    "apartmentsPerFloor2to20": 5,
+    "floor12Apartments": [56, 57, 58, 59, 60],
+    "elevators": 4,
+    "stairwells": 2,
+    "lobbyFinish": "hard cladding (stone/porcelain) to door-head height, paint above; porcelain/stone floor, tiles >= 0.64 m2 at main lobby (spec 2.9-2.10)",
+    "lobbyLayout": "per even-floor plan p.5 (see floor12)"
+  },
+  "selectedSpec": {
+    "source": "refs/selected-finishes.pdf (10 pages; request referenced 11 — door sample page is not in the PDF)",
+    "items": [
+      {
+        "id": "balconyFloor",
+        "page": 1,
+        "name": "Long wood-look plank tile",
+        "applies": "Sun balcony floor",
+        "assumed": "plank 20x120 cm, light oak tone (size not legible)"
+      },
+      {
+        "id": "bathFloor",
+        "page": 1,
+        "name": "Puzzle R10 warm-beige tile",
+        "applies": "Bathroom + parents' shower floors",
+        "assumed": "33x33 cm (spec 3.2 options 30x30 / 33x33)"
+      },
+      {
+        "id": "vanity",
+        "page": 2,
+        "name": "Floating white 2-door vanity, integrated basin, rectangular framed mirror",
+        "applies": "Both bathrooms",
+        "assumed": "80 cm (spec 3.3.3 minimum)"
+      },
+      {
+        "id": "toilet",
+        "page": 3,
+        "name": "Middle model - floor-standing close-coupled WC",
+        "applies": "Both bathrooms"
+      },
+      {
+        "id": "slideBar",
+        "page": 4,
+        "name": "Chrome slide bar + round hand shower",
+        "applies": "Parents' shower + bathtub"
+      },
+      {
+        "id": "showerMixer",
+        "page": 5,
+        "name": "Concealed shower mixer, round plate (top)",
+        "applies": "Parents' shower"
+      },
+      {
+        "id": "bathMixer",
+        "page": 5,
+        "name": "Exposed bath mixer with spout (middle)",
+        "applies": "Bathtub"
+      },
+      {
+        "id": "basinMixer",
+        "page": 5,
+        "name": "Tall basin mixer (bottom right)",
+        "applies": "Both vanities"
+      },
+      {
+        "id": "kitchenSink",
+        "page": 6,
+        "name": "Double-bowl stainless sink",
+        "applies": "Kitchen",
+        "assumed": "80x46 cm (spec 3.6 note a)"
+      },
+      {
+        "id": "kitchenFaucet",
+        "page": 7,
+        "name": "Stainless pull-out kitchen faucet",
+        "applies": "Kitchen"
+      },
+      {
+        "id": "backsplash",
+        "page": 8,
+        "name": "30/60 glossy marble-look tile R13060GLR231217",
+        "applies": "Kitchen wall cladding (60 cm band)"
+      },
+      {
+        "id": "countertop",
+        "page": 9,
+        "name": "Light cool-white / pale-grey quartz, very fine micro-speckle, polished",
+        "applies": "Kitchen countertop",
+        "assumed": "colour from the buyer's close-up photo: lit area #B2B7B4 (G>B>R, slightly cool) normalised to #E4E7E5; ~0.5 % dark micro-specks; semi-gloss (roughness 0.16 + clearcoat)"
+      },
+      {
+        "id": "cabinets",
+        "page": 10,
+        "name": "Matte off-white cabinets ('לבן טפי')",
+        "applies": "Kitchen cabinets",
+        "assumed": "#EFEDE7, matte (roughness 0.78)"
+      },
+      {
+        "id": "doors",
+        "name": "Clean white interior doors",
+        "applies": "All interior door leaves incl. the mamad steel door",
+        "note": "per buyer instruction; the selections PDF has no door page. Entrance security door unchanged."
+      }
+    ]
+  },
+  "floor12": {
+    "source": "refs/bldg19-floor-plans.pdf p.5 = typical EVEN floor (2-4-6-8-10-12-14-16-18-20), 1:100, vector-extracted into unit coordinates (unit sheet and floor plan agree within 2 cm). The previous model used p.6 (odd floors).",
+    "ceiling": 2.6,
+    "floors": [
+      [3.26, 7.81, 8.66, 10.03],
+      [6.43, 7.81, 8.36, 8.66],
+      [3.26, 4.61, 10.03, 10.59],
+      [6.01, 8.29, 10.03, 16.38],
+      [6.01, 7.46, 16.38, 16.88],
+      [6.11, 7.36, 16.88, 17.13],
+      [-0.88, 11.49, 17.13, 18.53],
+      [-0.03, 1.27, 16.63, 17.13],
+      [2.96, 5.05, 18.53, 20.53],
+      [6.1, 9.28, 18.53, 20.53]
+    ],
+    "spaces": [
+      {
+        "name": "Vestibule at apt 56",
+        "rect": [3.26, 7.81, 8.66, 10.03],
+        "dims": "455 x 137"
+      },
+      {
+        "name": "Lift lobby (between smoke doors)",
+        "rect": [6.01, 8.29, 10.28, 16.88],
+        "dims": "228 x 660"
+      },
+      {
+        "name": "Common corridor",
+        "rect": [-0.88, 11.49, 17.13, 18.53],
+        "dims": "1237 x 140"
+      },
+      {
+        "name": "Vestibule at apts 58 / 59",
+        "rect": [2.96, 9.28, 18.53, 20.53],
+        "dims": "632 x 200"
+      }
+    ],
+    "solids": [
+      {
+        "id": "stair",
+        "rect": [-0.27, 3.26, 9.09, 16.63],
+        "label": "Fire stair"
+      },
+      { "id": "stairShafts", "rect": [1.27, 3.26, 16.63, 17.13] },
+      { "id": "stairWallSW", "rect": [-0.27, -0.03, 16.63, 17.13] },
+      { "id": "shaftNW", "rect": [1.8, 3.26, 8.66, 9.09] },
+      { "id": "servicesA", "rect": [4.61, 6.11, 10.03, 10.28] },
+      { "id": "servicesB", "rect": [4.61, 6.01, 10.28, 10.59] },
+      {
+        "id": "plumbingRoom",
+        "rect": [3.26, 6.01, 10.59, 13.49],
+        "label": "Water / plumbing room + risers"
+      },
+      { "id": "lift4", "rect": [3.26, 6.01, 13.49, 16.09] },
+      { "id": "shaftsL4", "rect": [3.26, 6.01, 16.09, 17.13] },
+      { "id": "jambSW", "rect": [6.01, 6.11, 16.88, 17.13] },
+      { "id": "liftTop", "rect": [7.36, 8.29, 10.03, 10.28] },
+      { "id": "lifts", "rect": [8.29, 10.87, 10.03, 16.38] },
+      { "id": "shaftsSE", "rect": [7.46, 10.87, 16.38, 17.13] },
+      { "id": "jambSE", "rect": [7.36, 7.46, 16.88, 17.13] },
+      { "id": "vestShaft", "rect": [5.05, 6.1, 18.53, 20.53] }
+    ],
+    "doors": [
+      {
+        "id": "stairTop",
+        "face": "+x",
+        "at": 3.26,
+        "along": [9.41, 10.46],
+        "kind": "stair",
+        "label": "Stairs"
+      },
+      {
+        "id": "stairBottom",
+        "face": "+z",
+        "at": 16.63,
+        "along": [0.07, 1.12],
+        "kind": "stair",
+        "label": "Stairs"
+      },
+      {
+        "id": "plumbing",
+        "face": "-z",
+        "at": 10.59,
+        "along": [3.34, 4.44],
+        "kind": "service",
+        "label": "Plumbing"
+      },
+      {
+        "id": "lift1",
+        "face": "-x",
+        "at": 8.29,
+        "along": [10.78, 11.78],
+        "kind": "lift",
+        "label": "Lift 1"
+      },
+      {
+        "id": "lift2",
+        "face": "-x",
+        "at": 8.29,
+        "along": [12.83, 13.83],
+        "kind": "lift",
+        "label": "Lift 2"
+      },
+      {
+        "id": "lift3",
+        "face": "-x",
+        "at": 8.29,
+        "along": [14.88, 15.88],
+        "kind": "lift",
+        "label": "Lift 3"
+      },
+      {
+        "id": "lift4",
+        "face": "+x",
+        "at": 6.01,
+        "along": [14.29, 15.29],
+        "kind": "lift",
+        "label": "Lift 4"
+      }
+    ],
+    "smokeDoors": [
+      {
+        "id": "lobbyNorth",
+        "along": [6.11, 7.36],
+        "z": [10.03, 10.28],
+        "opensTo": 1
+      },
+      {
+        "id": "lobbySouth",
+        "along": [6.11, 7.36],
+        "z": [16.88, 17.13],
+        "opensTo": -1
+      }
+    ],
+    "neighbors": [
+      {
+        "apt": 60,
+        "type": "A_Dr · 3 rm · 80.5 m² (price list)",
+        "poly": [
+          [-9.2, 8.1],
+          [-3.3, 8.1],
+          [-3.3, 9.75],
+          [-1.5, 9.75],
+          [-1.5, 13.88],
+          [-0.27, 13.88],
+          [-0.27, 17.13],
+          [-0.88, 17.13],
+          [-0.88, 18.53],
+          [-1.18, 18.53],
+          [-1.18, 18.81],
+          [-8.36, 18.81],
+          [-8.36, 11.6],
+          [-9.2, 11.6]
+        ],
+        "door": { "face": "+x", "at": -0.88, "along": [17.45, 18.5] }
+      },
+      {
+        "apt": 57,
+        "type": "A_Hr · 3 rm · 80.7 m² (price list)",
+        "poly": [
+          [12.11, 9.75],
+          [13.91, 9.75],
+          [13.91, 8.1],
+          [19.87, 8.1],
+          [19.87, 11.6],
+          [18.99, 11.6],
+          [18.99, 18.81],
+          [12.11, 18.81],
+          [12.11, 18.53],
+          [11.49, 18.53],
+          [11.49, 17.13],
+          [10.87, 17.13],
+          [10.87, 13.88],
+          [12.11, 13.88]
+        ],
+        "door": { "face": "-x", "at": 11.49, "along": [17.45, 18.45] }
+      },
+      {
+        "apt": 59,
+        "type": "A_Bwr · 5 rm (plan p.5)",
+        "poly": [
+          [-1.18, 18.53],
+          [2.96, 18.53],
+          [2.96, 20.53],
+          [7.72, 20.53],
+          [7.72, 26.36],
+          [5.08, 26.36],
+          [5.08, 28.4],
+          [-7.86, 28.4],
+          [-7.86, 20.2],
+          [-1.18, 20.2]
+        ],
+        "door": { "face": "-z", "at": 20.53, "along": [3.31, 4.31] }
+      },
+      {
+        "apt": 58,
+        "type": "A_Cwr · 4 rm (plan p.5)",
+        "poly": [
+          [7.72, 20.53],
+          [9.28, 20.53],
+          [9.28, 18.53],
+          [12.11, 18.53],
+          [12.11, 21.93],
+          [13.69, 21.93],
+          [13.69, 20.2],
+          [18.95, 20.2],
+          [18.95, 29.35],
+          [14.74, 29.35],
+          [14.74, 28.4],
+          [7.65, 28.4],
+          [7.65, 26.36],
+          [7.72, 26.36]
+        ],
+        "door": { "face": "-z", "at": 20.53, "along": [7.97, 8.97] }
+      }
+    ],
+    "numberingNote": "57 = A_Hr and 60 = A_Dr confirmed by the price list (2nd / 5th unit on even floors); 58 / 59 follow the same clockwise order.",
+    "lights": [
+      [5.0, 9.35],
+      [7.0, 9.35],
+      [7.15, 11.6],
+      [7.15, 13.6],
+      [7.15, 15.6],
+      [0.6, 17.83],
+      [3.6, 17.83],
+      [6.7, 17.83],
+      [9.8, 17.83],
+      [4.0, 19.5],
+      [7.7, 19.5]
+    ],
+    "hotspots": [
+      {
+        "id": "vestibule12",
+        "name": "Floor 12 Vestibule (Apt 56 door)",
+        "pos": [4.6, 1.6, 9.45],
+        "look": [7.0, 1.3, 8.4]
+      },
+      {
+        "id": "lobby12",
+        "name": "Floor 12 Lift Lobby",
+        "pos": [7.15, 1.6, 15.9],
+        "look": [7.0, 1.3, 9.5]
+      },
+      {
+        "id": "corridor12",
+        "name": "Floor 12 Corridor",
+        "pos": [10.9, 1.6, 17.85],
+        "look": [-0.9, 1.3, 17.85]
+      }
+    ],
+    "conceptual_placeholder": "finishes, ceiling height, lift numbering; smoke doors shown held open; neighbour interiors privacy-masked"
+  },
+  "site": {
+    "source": "refs/parking-plot224.pdf p.4 (1:250, 9.6 px/m at render scale) + site schematic. Site frame: X = East, Z = South, origin = plot 224 NW corner.",
+    "aptToSite": {
+      "X0": 34.8,
+      "Z0": 94.1,
+      "note": "site X = X0 - z_apt, site Z = Z0 + x_apt"
+    },
+    "tower19": {
+      "source": "Cross-shaped floor plate from refs/bldg19-floor-plans.pdf p.5 (walls) + floor schematic, in unit coordinates. Balconies are open (slab + railing), not solid volume.",
+      "outline": [
+        [-0.01, -0.01],
+        [5.65, -0.01],
+        [5.65, 1.56],
+        [9.57, 1.56],
+        [9.57, 6.42],
+        [10.88, 6.42],
+        [10.88, 13.88],
+        [12.11, 13.88],
+        [12.11, 9.75],
+        [13.91, 9.75],
+        [13.91, 8.1],
+        [19.87, 8.1],
+        [19.87, 11.6],
+        [18.99, 11.6],
+        [18.99, 18.81],
+        [12.11, 18.81],
+        [12.11, 21.93],
+        [13.69, 21.93],
+        [13.69, 20.2],
+        [18.95, 20.2],
+        [18.95, 29.35],
+        [14.74, 29.35],
+        [14.74, 28.4],
+        [7.65, 28.4],
+        [7.65, 26.36],
+        [5.08, 26.36],
+        [5.08, 28.4],
+        [-7.86, 28.4],
+        [-7.86, 20.2],
+        [-1.18, 20.2],
+        [-1.18, 18.81],
+        [-8.36, 18.81],
+        [-8.36, 11.6],
+        [-9.2, 11.6],
+        [-9.2, 8.1],
+        [-3.3, 8.1],
+        [-3.3, 9.75],
+        [-1.5, 9.75],
+        [-1.5, 13.88],
+        [-0.27, 13.88],
+        [-0.27, 9.09],
+        [-0.03, 9.09],
+        [-0.03, 6.82],
+        [-0.01, 6.82]
+      ],
+      "balconies": [
+        {
+          "apt": 56,
+          "poly": [
+            [5.42, -1.21],
+            [9.57, -1.21],
+            [9.57, 1.56],
+            [5.65, 1.56],
+            [5.65, -0.01],
+            [5.42, -0.01]
+          ],
+          "rails": [
+            [
+              [5.42, -1.09],
+              [9.37, -1.09]
+            ],
+            [
+              [5.54, -1.09],
+              [5.54, -0.01]
+            ]
+          ]
+        },
+        {
+          "apt": 60,
+          "poly": [
+            [-11.09, 14.47],
+            [-8.36, 14.47],
+            [-8.36, 18.81],
+            [-11.09, 18.81]
+          ],
+          "rails": [
+            [
+              [-11.09, 14.47],
+              [-8.36, 14.47]
+            ],
+            [
+              [-11.09, 14.47],
+              [-11.09, 18.81]
+            ],
+            [
+              [-11.09, 18.81],
+              [-8.36, 18.81]
+            ]
+          ]
+        },
+        {
+          "apt": 57,
+          "poly": [
+            [18.99, 14.47],
+            [21.72, 14.47],
+            [21.72, 18.81],
+            [18.99, 18.81]
+          ],
+          "rails": [
+            [
+              [18.99, 14.47],
+              [21.72, 14.47]
+            ],
+            [
+              [21.72, 14.47],
+              [21.72, 18.81]
+            ],
+            [
+              [18.99, 18.81],
+              [21.72, 18.81]
+            ]
+          ]
+        },
+        {
+          "apt": 59,
+          "poly": [
+            [-7.86, 28.4],
+            [-4.45, 28.4],
+            [-4.45, 31.17],
+            [-7.86, 31.17]
+          ],
+          "rails": [
+            [
+              [-7.86, 28.4],
+              [-7.86, 31.17]
+            ],
+            [
+              [-7.86, 31.17],
+              [-4.45, 31.17]
+            ],
+            [
+              [-4.45, 28.4],
+              [-4.45, 31.17]
+            ]
+          ]
+        },
+        {
+          "apt": 59,
+          "poly": [
+            [-2.9, 28.4],
+            [5.08, 28.4],
+            [5.08, 31.17],
+            [-2.9, 31.17]
+          ],
+          "rails": [
+            [
+              [-2.9, 28.4],
+              [-2.9, 31.17]
+            ],
+            [
+              [-2.9, 31.17],
+              [5.08, 31.17]
+            ],
+            [
+              [5.08, 28.4],
+              [5.08, 31.17]
+            ]
+          ]
+        },
+        {
+          "apt": 58,
+          "poly": [
+            [7.65, 28.4],
+            [14.74, 28.4],
+            [14.74, 29.35],
+            [18.95, 29.35],
+            [18.95, 31.17],
+            [7.65, 31.17]
+          ],
+          "rails": [
+            [
+              [7.65, 28.4],
+              [7.65, 31.17]
+            ],
+            [
+              [7.65, 31.17],
+              [18.95, 31.17]
+            ],
+            [
+              [18.95, 29.35],
+              [18.95, 31.17]
+            ]
+          ]
+        }
+      ],
+      "fins": [[9.37, 9.57, -1.21, 1.56]]
+    },
+    "plot224": [
+      [0, 0],
+      [108.5, 0],
+      [108.5, 98],
+      [101.5, 105.2],
+      [46.1, 105.2],
+      [46.1, 122],
+      [4, 122],
+      [0, 117]
+    ],
+    "buildings": [
+      { "id": "20", "rect": [5.0, 21.0, 45.1, 70.4], "floors": 9 },
+      { "id": "21", "rect": [5.0, 32.6, 5.2, 30.5], "floors": 8 },
+      { "id": "22", "rect": [49.5, 76.8, 5.2, 33.6], "floors": 8 },
+      { "id": "23", "rect": [73.8, 102.1, 30.5, 55.8], "floors": 8 },
+      { "id": "24", "rect": [86.2, 102.1, 73.8, 98.9], "floors": 8 },
+      {
+        "id": "18",
+        "rect": [143, 157, 5, 20],
+        "floors": 8,
+        "conceptual_placeholder": true
+      },
+      {
+        "id": "13",
+        "rect": [190, 210, 2, 22],
+        "floors": 22,
+        "conceptual_placeholder": true
+      },
+      {
+        "id": "17",
+        "rect": [132, 147, 28, 43],
+        "floors": 8,
+        "conceptual_placeholder": true
+      },
+      {
+        "id": "16",
+        "rect": [132, 147, 78, 93],
+        "floors": 8,
+        "conceptual_placeholder": true
+      },
+      {
+        "id": "15",
+        "rect": [163, 178, 85, 95],
+        "floors": 8,
+        "conceptual_placeholder": true
+      },
+      {
+        "id": "14",
+        "rect": [197, 212, 80, 95],
+        "floors": 8,
+        "conceptual_placeholder": true
+      },
+      {
+        "id": "01",
+        "rect": [60, 80, -70, -50],
+        "floors": 22,
+        "conceptual_placeholder": true
+      },
+      {
+        "id": "06",
+        "rect": [205, 225, -75, -55],
+        "floors": 22,
+        "conceptual_placeholder": true
+      }
+    ],
+    "landmarks": {
+      "stadium": {
+        "name": "Sammy Ofer Stadium",
+        "E": -217,
+        "N": -79,
+        "radiusE": 100,
+        "radiusN": 120,
+        "height": 32,
+        "conceptual_placeholder": true,
+        "note": "Offset from the tower centre to the OSM stadium centroid (way 1162457988, 32.78309N 34.96508E) with Bldg 19 at ~32.7838N 34.9674E; matches the site render (roof edge ~100 m W of Bldg 19). Previous placement used the OSM bus stop of the same name (WNW)."
+      },
+      "coast": {
+        "name": "Mediterranean coastline",
+        "E": -1350,
+        "dEperN": 0.23,
+        "conceptual_placeholder": true
+      },
+      "roads": [
+        { "name": "Old coastal road", "E": -445, "width": 18 },
+        { "name": "Railway", "E": -885, "width": 12 },
+        { "name": "Route 2", "E": -1035, "width": 30 }
+      ]
+    }
+  },
+  "parking": {
+    "source": "refs/parking-plot224.pdf p.4 (level -3) + price list (apt 56: tandem 36 + 37, level -3)",
+    "level": -3,
+    "elevations": "aisle 31.50 (north) - 33.35 - 34.05 (south); modelled flat",
+    "ours": [36, 37],
+    "floors": [
+      [54.4, 82.4, 38.9, 104.4],
+      [37.6, 54.4, 67.7, 104.4],
+      [28.1, 37.6, 99.6, 104.0]
+    ],
+    "aisles": [
+      [65.1, 71.6, 38.9, 104.4],
+      [47.6, 71.6, 85.2, 92.7],
+      [47.9, 54.6, 85.2, 104.4],
+      [37.6, 54.6, 99.6, 104.4]
+    ],
+    "ramp": {
+      "rect": [47.9, 54.4, 69.6, 85.2],
+      "rise": 2.9,
+      "to": "level -2",
+      "conceptual_placeholder": true
+    },
+    "stalls": [
+      { "rect": [54.6, 59.7, 43.3, 54.2], "labels": [32, 30, 28, 26] },
+      {
+        "rect": [59.9, 65.1, 43.3, 68.0],
+        "labels": [31, 29, 27, 25, 24, 23, 22, 21, 20]
+      },
+      { "rect": [59.9, 65.1, 69.1, 82.7], "labels": [19, 18, 17, 16, 15] },
+      { "rect": [54.6, 59.7, 69.1, 82.7], "labels": [181, 180, 179, 178, 177] },
+      { "rect": [71.6, 76.6, 43.3, 45.9], "labels": [33] },
+      { "rect": [71.6, 76.6, 48.2, 59.7], "labels": [34, 36, 38, 40] },
+      { "rect": [76.8, 82.0, 48.2, 59.7], "labels": [35, 37, 39, 41] },
+      { "rect": [71.6, 76.6, 61.25, 69.1], "labels": [42, 44, "44A"] },
+      { "rect": [76.8, 82.0, 61.25, 66.5], "labels": [43, 45] },
+      { "rect": [71.6, 76.6, 70.3, 72.9], "labels": [46] },
+      { "rect": [76.8, 82.0, 70.3, 72.9], "labels": [47] },
+      { "rect": [71.6, 76.6, 74.2, 82.7], "labels": [48, 50, 52] },
+      { "rect": [76.8, 82.0, 74.2, 82.7], "labels": [49, 51, 53] },
+      {
+        "rect": [71.6, 76.6, 86.8, 102.9],
+        "labels": [54, 55, 57, 59, 60],
+        "approx": true
+      },
+      {
+        "rect": [76.8, 82.0, 93.5, 102.9],
+        "labels": [56, 58, 61],
+        "approx": true
+      },
+      { "rect": [37.8, 42.8, 77.4, 85.2], "labels": [172, 174, 176] },
+      {
+        "rect": [37.8, 42.8, 86.3, 99.4],
+        "labels": [2, 4, 6, 8],
+        "approx": true
+      },
+      {
+        "rect": [42.9, 47.9, 69.6, 85.2],
+        "labels": [168, 169, 170, 171, 173, 175],
+        "approx": true
+      },
+      {
+        "rect": [42.9, 47.9, 86.3, 99.4],
+        "labels": [1, 3, 5, 7],
+        "approx": true
+      },
+      { "rect": [54.6, 59.7, 94.6, 102.9], "labels": [11, 10, 9] },
+      { "rect": [59.9, 65.1, 94.6, 102.9], "labels": [14, 13, 12] }
+    ],
+    "cores": [
+      {
+        "id": "19",
+        "rect": [17.7, 28.1, 94.1, 106.0],
+        "label": "Bldg 19 lift core",
+        "door": [37.6, 101.8],
+        "ours": true
+      },
+      {
+        "id": "23",
+        "rect": [82.6, 95.0, 35.2, 47.7],
+        "label": "Bldg 23 core",
+        "door": [82.4, 47.0]
+      },
+      {
+        "id": "24",
+        "rect": [82.6, 91.1, 80.3, 90.9],
+        "label": "Bldg 24 core",
+        "door": [82.4, 84.6]
+      }
+    ],
+    "route": [
+      [71.6, 52.5],
+      [68.35, 52.5],
+      [68.35, 88.95],
+      [51.2, 88.95],
+      [51.2, 102.0],
+      [37.6, 102.0],
+      [32.3, 101.8],
+      [28.8, 101.8]
+    ],
+    "routeNote": "Pedestrian route from stall 36 to the Bldg 19 lift lobby is inferred from the drive aisles (no marked walkway on the plan)."
+  }
+}

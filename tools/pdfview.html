@@ -1,0 +1,22 @@
+<!doctype html>
+<html><body style="margin:0;background:#333;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start">
+<div id="info" style="color:#fff;font:14px sans-serif;padding:4px;width:100%"></div>
+<script type="module">
+import * as pdfjs from './pdf.min.mjs';
+pdfjs.GlobalWorkerOptions.workerSrc = './pdf.worker.min.mjs';
+const q = new URLSearchParams(location.search);
+const doc = await pdfjs.getDocument('../refs/' + q.get('file')).promise;
+const w = Number(q.get('w') || 400), zoom = Number(q.get('zoom') || 1);
+const ox = Number(q.get('ox') || 0), oy = Number(q.get('oy') || 0);
+for (const n of (q.get('pages') || '1').split(',').map(Number)) {
+  const page = await doc.getPage(n);
+  const v0 = page.getViewport({ scale: 1 });
+  const vp = page.getViewport({ scale: (w / v0.width) * zoom });
+  const c = document.createElement('canvas');
+  c.width = w; c.height = Math.min(vp.height, Number(q.get('h') || vp.height));
+  document.body.appendChild(c);
+  await page.render({ canvasContext: c.getContext('2d'), viewport: vp, transform: [1, 0, 0, 1, -ox * vp.width, -oy * vp.height] }).promise;
+}
+document.getElementById('info').textContent = `pages=${doc.numPages}`;
+window.done = true;
+</script></body></html>
